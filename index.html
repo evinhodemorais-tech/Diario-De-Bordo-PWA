@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diário de Bordo</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0ea5a4" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Diário de Bordo</h1>
+      <button id="btnInstall" class="hidden">Instalar App</button>
+    </header>
+
+    <main>
+      <section class="card form-card">
+        <h2>Nova entrada</h2>
+        <input id="title" type="text" placeholder="Título" />
+        <textarea id="description" placeholder="Descrição"></textarea>
+        <input id="date" type="date" />
+        <div class="row">
+          <button id="saveBtn" class="btn primary">Salvar</button>
+          <button id="clearBtn" class="btn ghost">Limpar</button>
+        </div>
+      </section>
+
+      <section class="card list-card">
+        <div class="list-header">
+          <h2>Entradas</h2>
+          <input id="search" type="text" placeholder="Buscar título..." />
+        </div>
+        <ul id="entriesList"></ul>
+        <button id="clearAll" class="btn ghost">Remover todas</button>
+      </section>
+    </main>
+
+    <footer>
+      <small>Funciona offline • Instalável • Dados no navegador</small>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js').catch(e => console.warn('SW failed', e));
+      });
+    }
+  </script>
+</body>
+</html>

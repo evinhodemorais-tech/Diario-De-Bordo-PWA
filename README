@@ -1,0 +1,191 @@
+📘 Diário de Bordo — PWA
+
+Um aplicativo Progressive Web App (PWA) para registrar atividades diárias, funcionando offline, podendo ser instalado no celular ou desktop, com armazenamento local e interface responsiva.
+
+🚀 Funcionalidades
+
+✔ Registrar atividades usando um campo de texto
+✔ Listar todas as atividades salvas
+✔ Excluir atividades individualmente
+✔ Armazenamento local usando localStorage
+✔ Funciona offline via Service Worker + Cache
+✔ Possibilidade de instalar no dispositivo (Android, Windows, Chromebook)
+✔ Manifesto PWA completo (manifest.json)
+✔ Ícones em múltiplas resoluções
+✔ Responsivo para celular e desktop
+
+📁 Estrutura do Projeto
+PWA/
+│
+├── index.html
+├── styles.css
+├── app.js
+├── manifest.json
+├── service-worker.js
+│
+└── icons/
+    ├── icon-192.png
+    └── icon-512.png
+
+📄 Explicação dos Arquivos
+1. index.html
+
+Estrutura principal da interface:
+
+Campo para escrever atividades
+
+Botão de salvar
+
+Botão “Instalar App” (exibido automaticamente quando permitido)
+
+Lista das atividades registradas
+
+Também carrega o manifest.json e registra o service worker.
+
+2. styles.css
+
+Arquivo contendo todo o estilo da interface:
+
+Layout responsivo
+
+Cores
+
+Botões
+
+Espaçamentos
+
+Tema semelhante a um diário digital
+
+3. app.js
+
+Contém toda a lógica da aplicação:
+
+🔹 Carregar atividades salvas do localStorage
+🔹 Salvar nova atividade
+🔹 Excluir atividade
+🔹 Gerenciar exibição do botão Instalar App
+🔹 Capturar o evento beforeinstallprompt para instalar o PWA
+
+Esse arquivo é responsável pela parte “aplicativo” do projeto.
+
+4. manifest.json
+
+Arquivo obrigatório para o navegador identificar o site como PWA.
+Define:
+
+Nome do app
+
+Ícones
+
+Cores
+
+Tela inicial
+
+Modo standalone (parece aplicativo real)
+
+Sem ele, o app não pode ser instalado.
+
+5. service-worker.js
+
+Responsável pelo modo offline.
+Ele:
+
+Instala e ativa o Service Worker
+
+Faz cache dos arquivos principais
+
+Permite o app abrir mesmo sem internet
+
+Garante carregamento imediato e rápido
+
+É a parte principal que transforma o app em PWA offline.
+
+6. icons/
+
+Contém os ícones exigidos pelo Google Lighthouse:
+
+icon-192.png (Android — tela inicial)
+
+icon-512.png (Android — splash screen)
+
+Esses ícones precisam existir para a instalação funcionar.
+
+📱 Como instalar o aplicativo
+
+Em navegadores compatíveis (Chrome, Edge, Opera):
+
+Abra o site hospedado ou via servidor local HTTPS.
+
+Um botão “Instalar App” aparecerá automaticamente.
+
+Clique e instale.
+
+Aparecerá na tela inicial do celular ou no menu iniciar do Windows.
+
+🔧 Como rodar localmente com HTTPS (obrigatório para PWA)
+1️⃣ Instale o http-server
+npm install -g http-server
+
+2️⃣ Gere certificados HTTPS (caso ainda não tenha)
+openssl req -new -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem
+openssl x509 -req -days 365 -in cert.pem -signkey key.pem -out cert.pem
+
+3️⃣ Inicie o servidor
+http-server -S -C cert.pem -K key.pem
+
+
+Abra no navegador:
+
+https://localhost:8080
+
+🧪 Teste de Instalabilidade (Chrome DevTools)
+
+Abra DevTools (F12)
+
+Aba Application → Manifest
+
+Verifique que:
+✔ Manifest foi carregado
+✔ Ícones carregaram
+✔ Service Worker ativo
+
+Aba Application → Service Workers
+
+Certifique-se que está “activated and running”
+
+Se tudo correto → o botão de instalação aparece.
+
+🌐 Publicar na internet (opções)
+
+✔ GitHub Pages (não suporta Service Worker sem ajustes)
+✔ Netlify
+✔ Vercel
+✔ Cloudflare Pages (melhor opção gratuita)
+
+💡 Melhorias Futuras (opcional)
+
+Uso de IndexedDB ao invés de localStorage
+
+Backup em nuvem (Google Drive / Firebase)
+
+Busca de atividades
+
+Edição de atividades
+
+Tema claro/escuro
+
+Exportar diário como PDF
+
+🏁 Conclusão
+
+Este projeto demonstra como criar um PWA completo:
+
+Funciona offline
+
+Tem suporte a instalação
+
+Usa cache inteligente
+
+Tem interface moderna
+
+Funciona em mobile e desktop
